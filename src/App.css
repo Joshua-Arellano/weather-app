@@ -1,42 +1,144 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 2rem 1rem 3rem;
+  color: var(--text);
+  background: var(--scrim), url('./assets/sequoia.jpg') center / cover no-repeat;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.search {
+  display: flex;
+  gap: 0.5rem;
+  width: min(100%, 32rem);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 1.2rem;
+  font-size: 1.1rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+}
+
+.search input::placeholder {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.search button {
+  padding: 0.7rem 1.4rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+  text-shadow: none;
+  background: #fff;
+  min-width: 8.5rem;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.search input:focus-visible,
+.search button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.hint {
+  font-size: 1rem;
+}
+
+.error {
+  max-width: 100%;
+  padding: 0.6rem 1.1rem;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
   text-align: center;
-}
-
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
-}
-
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+  background: rgba(150, 24, 24, 0.9);
+  border-radius: 0.6rem;
 }
 
 .card {
-  padding: 2em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  width: min(100%, 32rem);
+  text-align: center;
 }
 
-.read-the-docs {
-  color: #888;
+.city {
+  font-size: clamp(1.5rem, 5vw, 2.1rem);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.temp {
+  font-size: clamp(4rem, 20vw, 7rem);
+  font-weight: 200;
+  line-height: 1.05;
+}
+
+.condition {
+  font-size: 1.2rem;
+  text-transform: capitalize;
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  justify-content: center;
+  width: 100%;
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.2rem;
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 1rem;
+}
+
+.details > div {
+  flex: 1 1 0;
+  min-width: max-content;
+}
+
+.details dt {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.details dd {
+  font-size: clamp(1.1rem, 5vw, 1.3rem);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    animation: rise 0.35s ease-out;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+  }
 }
